@@ -33,7 +33,7 @@ services:
     container_name: portainer_docker_1
   portainer:
     image: >-
-      portainer/portainer-ee:2.45.4@sha256:273e2d4ca3394c20cc6b2e2f3696ebe7dd4f6bb98e7fc15f1d8ba90d8476dae4
+      portainer/portainer-ee:2.45.5@sha256:8844dd9628a18f09a4c35f720975c8992af9532f4d650549dacfae9055a190b0
     command: '--host unix:///var/run/docker.sock --admin-password-file=/default-password'
     restart: on-failure
     ports:
