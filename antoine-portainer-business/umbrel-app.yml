@@ -2,15 +2,12 @@ manifestVersion: 1
 id: antoine-portainer-business
 category: developer
 name: Portainer Business
-version: "2.45.5.0"
+version: "2.45.5.1"
 icon: https://raw.githubusercontent.com/antoinecorbel7/umbrel-community-app-store/master/antoine-portainer-business/logo.jpg
 tagline: Run custom Docker containers on your Umbrel
 description: >-
   ⚠️ Make sure to only use named Docker volumes for your stacks and containers. Data in bind-mounted volumes
   will be lost when the Portainer app is restarted or updated.
-
-
-  ⚠️ Watch out for port conflicts between your custom Docker containers and your umbrelOS apps.
 
 
   Portainer is the ultimate Docker management solution that simplifies running Docker containers and Docker Compose
@@ -29,16 +26,16 @@ description: >-
   volumes will be lost when the Portainer app is restarted or updated.
 
 
-  2. Port management: Watch out for potential port conflicts between your custom containers and umbrelOS' service containers,
-  apps you have installed from the Umbrel App Store or Community App Stores, and any apps you go to install in the future.
+  2. Ports: Your containers run on Portainer's own network. A port that a container publishes is not opened on your Umbrel.
+  To open one, add it to the ports of the docker service in this app's docker-compose.yml.
 
 
   3. Container restart policy: Set your containers to "unless-stopped" or "always" restart policies. This will allow your containers
   to restart automatically when the Portainer app is restarted or updated.
 
 
-  4. Web access to containers: Access your custom containers in your browser at umbrel.local:PORT_NUMBER. For example, for a container
-  with a web UI running on port 4545, navigate to umbrel.local:4545 to access it.
+  4. Access to containers: Reach a container through another container on the same Portainer network, for example a
+  Tailscale connector. umbrel.local:PORT_NUMBER works only for a port that this app's docker-compose.yml opens.
 website: https://portainer.io
 dependencies: []
 repo: https://github.com/portainer/portainer
@@ -52,17 +49,13 @@ path: ""
 defaultUsername: "admin"
 defaultPassword: "changeme"
 releaseNotes: >-
-  Updates Portainer Business to 2.45.5 LTS for security fixes. Docker-in-Docker remains at 29.10.1.
+  Portainer's Docker now has its own network space and no longer runs on your Umbrel's network.
 
 
-  Portainer now checks more actions against a user's access (container recreate, stack migration,
-  console connections) and no longer gives Edge credentials to users who are not administrators.
+  This repairs a fault of versions 2.45.3.1 to 2.45.5.0: Portainer's Docker shared its firewall chains with
+  umbrelOS and rebuilt them at each start, which cut the umbrelOS apps off from the internet (for example a
+  Bitcoin node without peers). Restart your Umbrel once after this update.
 
 
-  Existing stacks, containers, and named volumes are preserved.
-
-
-  Full release notes at https://docs.portainer.io/release-notes
-developer: Portainer
-submitter: Antoine
-submission: https://github.com/getumbrel/umbrel-apps/pull/774
+  Change: a port that a container publishes is no longer opened on your Umbrel. Add it to this app's
+  docker-compose.yml if you need it.

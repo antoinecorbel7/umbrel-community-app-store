@@ -10,7 +10,10 @@ services:
     image: >-
       docker:29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
     privileged: true
-    network_mode: host
+    # No host networking. This Docker keeps its firewall rules in its own network
+    # space. On the host's network it shared the DOCKER chains with umbrelOS's own
+    # Docker and rebuilt them with its own networks only at each start, which cut
+    # every umbrelOS app off from the internet (found on 2026-12-11).
     stop_grace_period: 1m
     restart: on-failure
     environment:
