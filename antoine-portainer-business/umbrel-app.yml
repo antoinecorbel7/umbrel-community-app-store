@@ -2,7 +2,7 @@ manifestVersion: 1
 id: antoine-portainer-business
 category: developer
 name: Portainer Business
-version: "2.45.5.1"
+version: "2.45.6.0"
 icon: https://raw.githubusercontent.com/antoinecorbel7/umbrel-community-app-store/master/antoine-portainer-business/logo.jpg
 tagline: Run custom Docker containers on your Umbrel
 description: >-
@@ -49,13 +49,13 @@ path: ""
 defaultUsername: "admin"
 defaultPassword: "changeme"
 releaseNotes: >-
-  Portainer's Docker now has its own network space and no longer runs on your Umbrel's network.
+  Updates Portainer Business to 2.45.6 LTS and Portainer's Docker to 29.10.2, both for security fixes.
 
 
-  This repairs a fault of versions 2.45.3.1 to 2.45.5.0: Portainer's Docker shared its firewall chains with
-  umbrelOS and rebuilt them at each start, which cut the umbrelOS apps off from the internet (for example a
-  Bitcoin node without peers). Restart your Umbrel once after this update.
+  Portainer now checks a user's access for container commit, allows network prune to administrators only,
+  and lets an LDAP or OAuth user sign in only as the Portainer user with exactly the same name.
+  Docker 29.10.2 updates its Go libraries and BuildKit (several CVEs) and brings containerd 2.4.3.
 
 
-  Change: a port that a container publishes is no longer opened on your Umbrel. Add it to this app's
-  docker-compose.yml if you need it.
+  Full release notes at https://docs.portainer.io/release-notes and
+  https://docs.docker.com/engine/release-notes/29/#29102
